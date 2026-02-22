@@ -1,0 +1,482 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "FreelanceHub Freelancer Marketplace - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create user authentication with Internet Identity and role selection (Client/Freelancer)",
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "Users can select role (Client or Freelancer) during registration",
+        "User role is stored and persisted in backend",
+        "Authenticated users can view their role-specific dashboard"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RoleSelectionModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for role selection during first-time user registration. Use the authorization component to support user role assignment through setUserRole backend capability. Display options for Client and Freelancer roles with descriptions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserRole.ts",
+          "operation": "create",
+          "description": "Create custom hook for managing user role state using React Query. Fetch role via getUserRole backend capability and handle role assignment via setUserRole. Include loading and error states."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using Internet Identity. Use the authorization component's authentication pattern with useInternetIdentity hook. Handle login, logout, and clear cached data on logout including user profile and role."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire RoleSelectionModal to appear after login when user has no role assigned. Show appropriate dashboard based on user role (Client or Freelancer). Ensure authentication check before displaying app content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement project posting system for clients with title, description, budget, skills, and deadline",
+      "acceptanceCriteria": [
+        "Clients can create new projects with all required fields",
+        "Projects are stored in backend with unique IDs",
+        "Projects display with all details on the platform",
+        "Only authenticated clients can post projects"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CreateProjectForm.tsx",
+          "operation": "create",
+          "description": "Create form component for project creation with fields for title, description, budget range (min/max), required skills (multi-select), and deadline (date picker). Submit via createProject backend capability. Include form validation and error handling. Use the authorization component to restrict access to Client role only."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateProject.ts",
+          "operation": "create",
+          "description": "Create mutation hook using React Query for project creation. Call createProject backend capability with form data. Handle success/error states and invalidate project listings cache on success."
+        },
+        {
+          "path": "frontend/src/pages/CreateProjectPage.tsx",
+          "operation": "create",
+          "description": "Create page component that renders CreateProjectForm. Add authorization guard to ensure only authenticated clients can access. Show success message and redirect to client dashboard after successful project creation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for CreateProjectPage at /projects/new. Include in client navigation menu. Ensure route is protected and accessible only to authenticated clients."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create project listing page with filtering by skill, budget, and status",
+      "acceptanceCriteria": [
+        "All active projects are displayed in a list view",
+        "Users can filter projects by skills, budget, and status",
+        "Each project card shows key information (title, budget, deadline, number of bids)",
+        "Clicking a project opens detailed view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProjectCard.tsx",
+          "operation": "create",
+          "description": "Create project card component displaying title, budget range, deadline, required skills tags, and number of bids. Include click handler to navigate to project detail page. Style with professional, clean design using Tailwind CSS."
+        },
+        {
+          "path": "frontend/src/components/ProjectFilters.tsx",
+          "operation": "create",
+          "description": "Create filter component with dropdowns/inputs for filtering by skills (multi-select), budget range (min/max sliders), and project status. Update URL query parameters on filter changes for shareable filtered views."
+        },
+        {
+          "path": "frontend/src/hooks/useProjects.ts",
+          "operation": "create",
+          "description": "Create query hook using React Query to fetch projects via getAllProjects and getProjectsBySkill backend capabilities. Implement client-side filtering logic based on selected filters. Include loading and error states."
+        },
+        {
+          "path": "frontend/src/pages/ProjectListingPage.tsx",
+          "operation": "create",
+          "description": "Create page component that renders ProjectFilters and grid of ProjectCard components. Handle empty state when no projects match filters. Implement responsive grid layout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ProjectListingPage at /projects. Include in main navigation for both client and freelancer users. Ensure accessible to authenticated users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement bidding system for freelancers with amount, timeline, and cover letter",
+      "acceptanceCriteria": [
+        "Freelancers can submit bids on any open project",
+        "Bids include amount, timeline, and cover letter",
+        "Bids are stored and associated with the project",
+        "Clients can view all bids on their projects",
+        "Freelancers cannot bid on their own projects"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SubmitBidForm.tsx",
+          "operation": "create",
+          "description": "Create form component for bid submission with fields for proposed amount, delivery timeline (text input or date picker), and cover letter (textarea). Submit via submitBid backend capability. Include validation and error handling. Use the authorization component to restrict to Freelancer role only."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitBid.ts",
+          "operation": "create",
+          "description": "Create mutation hook using React Query for bid submission. Call submitBid backend capability with projectId and bid details. Handle success/error states and invalidate bids cache on success."
+        },
+        {
+          "path": "frontend/src/pages/ProjectDetailPage.tsx",
+          "operation": "create",
+          "description": "Create project detail page showing full project information. For freelancers, display SubmitBidForm if they haven't bid yet. For clients (project owners), display list of bids. Include authorization checks to show appropriate UI based on user role."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ProjectDetailPage at /projects/:id. Ensure accessible to authenticated users. Wire navigation from ProjectCard clicks to this detail page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create bid management interface for clients to view, compare, and accept bids",
+      "acceptanceCriteria": [
+        "Clients can view all bids on their projects sorted by various criteria",
+        "Each bid displays freelancer profile, proposed amount, and timeline",
+        "Clients can accept a bid and award the project",
+        "Project status updates to 'In Progress' when awarded",
+        "Other bids are automatically rejected when one is accepted"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BidCard.tsx",
+          "operation": "create",
+          "description": "Create bid card component displaying freelancer name (from profile), proposed amount, delivery timeline, and cover letter excerpt. Include 'View Profile' link and 'Accept Bid' button for project owners. Style with clear visual hierarchy."
+        },
+        {
+          "path": "frontend/src/components/BidList.tsx",
+          "operation": "create",
+          "description": "Create bid list component that fetches and displays bids for a project using getBidsByProject and getBidsByProjectSortedByAmount backend capabilities. Include sort options (by amount, by date). Render BidCard components for each bid."
+        },
+        {
+          "path": "frontend/src/hooks/useBids.ts",
+          "operation": "create",
+          "description": "Create query hook using React Query to fetch bids for a project. Support both sorted and unsorted retrieval. Include loading and error states."
+        },
+        {
+          "path": "frontend/src/pages/ProjectDetailPage.tsx",
+          "operation": "modify",
+          "description": "For project owners, render BidList component showing all submitted bids. Include sorting controls and accept bid functionality. Update UI to reflect awarded status after bid acceptance."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement messaging system for project-specific communication between clients and freelancers",
+      "acceptanceCriteria": [
+        "Users can send messages to each other within project context",
+        "Messages are organized in conversation threads",
+        "Users can view all their conversations",
+        "Messages are timestamped and display sender information",
+        "Unread message indicators are shown"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MessageThread.tsx",
+          "operation": "create",
+          "description": "Create message thread component displaying conversation history for a project. Fetch messages via getMessages backend capability. Show sender name, message content, and timestamp for each message. Style with chat-like interface."
+        },
+        {
+          "path": "frontend/src/components/MessageInput.tsx",
+          "operation": "create",
+          "description": "Create message input component with textarea and send button. Submit messages via sendMessage backend capability. Handle submission state and clear input on success."
+        },
+        {
+          "path": "frontend/src/hooks/useMessages.ts",
+          "operation": "create",
+          "description": "Create query hook using React Query to fetch messages for a project. Include auto-refetch interval for near real-time updates. Create mutation hook for sending messages via sendMessage backend capability."
+        },
+        {
+          "path": "frontend/src/pages/MessagesPage.tsx",
+          "operation": "create",
+          "description": "Create messages page showing list of projects with active conversations. For selected project, display MessageThread and MessageInput components. Use the authorization component to ensure only authenticated users can access."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for MessagesPage at /messages. Include in main navigation with message icon from generated assets at frontend/public/assets/generated/message-icon.dim_64x64.png. Ensure accessible to authenticated users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create user profile system for freelancers to showcase skills, portfolio, and history",
+      "acceptanceCriteria": [
+        "Freelancers can create and edit their profiles with skills, bio, and rate",
+        "Profiles display portfolio items and project history",
+        "Clients can view freelancer profiles when reviewing bids",
+        "Profile information is stored and retrievable"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FreelancerProfileForm.tsx",
+          "operation": "create",
+          "description": "Create profile form component for freelancers with fields for skills (multi-select), summary/bio (textarea), hourly rate (number input), portfolio links (dynamic list), and past projects (dynamic list). Use the authorization component's saveCallerUserProfile to save profile data. Include form validation."
+        },
+        {
+          "path": "frontend/src/components/FreelancerProfileView.tsx",
+          "operation": "create",
+          "description": "Create read-only profile view component displaying freelancer information including skills, bio, hourly rate, portfolio items, past projects, and reviews. Fetch profile via getUserProfile backend capability. Use default avatar from frontend/public/assets/generated/default-avatar.dim_200x200.png when no profile image exists."
+        },
+        {
+          "path": "frontend/src/hooks/useFreelancerProfile.ts",
+          "operation": "create",
+          "description": "Create hooks using React Query for fetching user profiles via getCallerUserProfile and getUserProfile backend capabilities, and saving profiles via saveCallerUserProfile. Handle loading and error states. Use the authorization component's profile management pattern. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "create",
+          "description": "Create profile page that shows FreelancerProfileForm for editing own profile (freelancers only) or FreelancerProfileView for viewing any profile. Determine edit vs view mode based on user role and principal comparison. Use the authorization component to restrict profile editing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ProfilePage at /profile and /profile/:userId. Include profile link in user menu. Wire profile views from BidCard freelancer names to /profile/:userId route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement payment escrow system UI for ICP token deposits and releases",
+      "acceptanceCriteria": [
+        "Clients can deposit ICP tokens into escrow when awarding a project",
+        "Funds are held securely in the canister during project execution",
+        "Clients can release funds to freelancers upon project completion",
+        "Transaction history is recorded and viewable",
+        "Escrow balance is tracked for each project"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/EscrowDepositForm.tsx",
+          "operation": "create",
+          "description": "Create form component for depositing ICP tokens into escrow. Display project details and bid amount. Include amount input (pre-filled with bid amount) and confirmation flow. Handle ICP ledger integration for token transfer. Show transaction status and confirmation."
+        },
+        {
+          "path": "frontend/src/components/EscrowReleaseButton.tsx",
+          "operation": "create",
+          "description": "Create button component for releasing escrow funds to freelancer. Show project completion status, escrow balance, and freelancer information. Include confirmation dialog. Handle release transaction via backend capability."
+        },
+        {
+          "path": "frontend/src/components/TransactionHistory.tsx",
+          "operation": "create",
+          "description": "Create component displaying transaction history for a project. Show deposits, releases, and current escrow balance. Display timestamps, amounts, and transaction status. Style as table or timeline view."
+        },
+        {
+          "path": "frontend/src/hooks/useEscrow.ts",
+          "operation": "create",
+          "description": "Create hooks using React Query for escrow operations: depositing funds, releasing funds, and fetching transaction history. Handle ICP ledger interactions and backend capability calls. Include proper error handling for failed transactions."
+        },
+        {
+          "path": "frontend/src/pages/ProjectDetailPage.tsx",
+          "operation": "modify",
+          "description": "For project owners, add EscrowDepositForm after accepting a bid and EscrowReleaseButton when project is under review. Display TransactionHistory section showing escrow status. Wire payment icon from frontend/public/assets/generated/payment-icon.dim_64x64.png."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create project workflow system UI tracking status through Open, In Progress, Under Review, Completed, and Cancelled stages",
+      "acceptanceCriteria": [
+        "Projects move through defined status stages",
+        "Only authorized users can change project status",
+        "Freelancers can submit work for review (In Progress → Under Review)",
+        "Clients can approve completion (Under Review → Completed)",
+        "Status history is maintained for each project"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProjectStatusBadge.tsx",
+          "operation": "create",
+          "description": "Create status badge component displaying current project status with appropriate color coding (Open, In Progress, Under Review, Completed, Cancelled). Use consistent visual design across the application."
+        },
+        {
+          "path": "frontend/src/components/ProjectStatusActions.tsx",
+          "operation": "create",
+          "description": "Create component with action buttons for status transitions based on user role and current status. Freelancers can submit for review. Clients can approve completion or cancel project. Include confirmation dialogs for status changes."
+        },
+        {
+          "path": "frontend/src/components/ProjectStatusTimeline.tsx",
+          "operation": "create",
+          "description": "Create timeline component showing project status history with timestamps for each status change. Display as vertical timeline with status labels and transition dates."
+        },
+        {
+          "path": "frontend/src/hooks/useProjectStatus.ts",
+          "operation": "create",
+          "description": "Create mutation hooks using React Query for status transitions. Handle backend capability calls for status updates. Include proper authorization checks and error handling. Invalidate project cache on status change."
+        },
+        {
+          "path": "frontend/src/pages/ProjectDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add ProjectStatusBadge to header, ProjectStatusActions for status management, and ProjectStatusTimeline to show status history. Display appropriate actions based on user role and current status."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement rating and review system for mutual feedback after project completion",
+      "acceptanceCriteria": [
+        "Users can submit ratings (1-5 stars) and written reviews after project completion",
+        "Both clients and freelancers can rate each other",
+        "Ratings are displayed on user profiles with average scores",
+        "Reviews include project context and timestamp",
+        "Users cannot rate the same project multiple times"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SubmitReviewForm.tsx",
+          "operation": "create",
+          "description": "Create review submission form with star rating selector (1-5 stars) and comment textarea. Submit via submitReview backend capability. Include validation to prevent duplicate reviews. Show project context information."
+        },
+        {
+          "path": "frontend/src/components/ReviewCard.tsx",
+          "operation": "create",
+          "description": "Create review card component displaying star rating, comment, reviewer name, project reference, and timestamp. Style with clear visual hierarchy and star icons."
+        },
+        {
+          "path": "frontend/src/components/ReviewsList.tsx",
+          "operation": "create",
+          "description": "Create component displaying list of reviews for a user. Fetch via getReviews and getReviewsByRevieweeSortedByRating backend capabilities. Calculate and display average rating. Render ReviewCard components for each review."
+        },
+        {
+          "path": "frontend/src/hooks/useReviews.ts",
+          "operation": "create",
+          "description": "Create hooks using React Query for fetching reviews and submitting reviews. Support sorted and unsorted retrieval. Include mutation for review submission via submitReview backend capability."
+        },
+        {
+          "path": "frontend/src/pages/ProjectDetailPage.tsx",
+          "operation": "modify",
+          "description": "For completed projects, display SubmitReviewForm if user hasn't reviewed yet. Show link to view other party's profile with their reviews."
+        },
+        {
+          "path": "frontend/src/components/FreelancerProfileView.tsx",
+          "operation": "modify",
+          "description": "Add ReviewsList component to display all reviews received by the freelancer. Show average rating prominently in profile header."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create client dashboard showing posted projects, active projects, messages, and spending statistics",
+      "acceptanceCriteria": [
+        "Dashboard displays overview of all client projects",
+        "Shows pending bids count for each project",
+        "Displays active projects with status",
+        "Shows recent messages and notifications",
+        "Includes spending summary and statistics"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ClientDashboardStats.tsx",
+          "operation": "create",
+          "description": "Create statistics component for client dashboard displaying key metrics: total projects posted, active projects, total spent, pending bids. Use card-based layout with icons from generated assets."
+        },
+        {
+          "path": "frontend/src/components/ClientProjectList.tsx",
+          "operation": "create",
+          "description": "Create component listing client's posted projects with status badges, bid counts, and quick action links. Fetch projects via getAllProjects backend capability and filter by owner. Group by status (Open, In Progress, Completed)."
+        },
+        {
+          "path": "frontend/src/components/RecentMessages.tsx",
+          "operation": "create",
+          "description": "Create component showing recent messages across all projects. Display last message preview, sender, and timestamp. Link to full conversation in MessagesPage."
+        },
+        {
+          "path": "frontend/src/pages/ClientDashboard.tsx",
+          "operation": "create",
+          "description": "Create client dashboard page combining ClientDashboardStats, ClientProjectList, and RecentMessages components. Use responsive grid layout. Include quick action buttons for posting new project. Use the authorization component to restrict access to Client role only."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ClientDashboard at /dashboard/client. Set as default landing page for users with Client role after login. Ensure route is protected and role-specific."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Create freelancer dashboard showing available projects, active bids, ongoing projects, and earnings statistics",
+      "acceptanceCriteria": [
+        "Dashboard displays available projects matching freelancer skills",
+        "Shows all submitted bids with status",
+        "Displays active projects with deadlines",
+        "Shows recent messages and notifications",
+        "Includes earnings summary and statistics"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FreelancerDashboardStats.tsx",
+          "operation": "create",
+          "description": "Create statistics component for freelancer dashboard displaying key metrics: active bids, projects won, total earnings, success rate. Use card-based layout with icons from generated assets."
+        },
+        {
+          "path": "frontend/src/components/FreelancerBidList.tsx",
+          "operation": "create",
+          "description": "Create component listing freelancer's submitted bids with project titles, bid amounts, and status. Fetch bids via getBidsByProject backend capability for all projects. Include filtering by bid status."
+        },
+        {
+          "path": "frontend/src/components/RecommendedProjects.tsx",
+          "operation": "create",
+          "description": "Create component showing projects matching freelancer's skills. Fetch via getProjectsBySkill backend capability using skills from freelancer profile. Display as grid of ProjectCard components."
+        },
+        {
+          "path": "frontend/src/pages/FreelancerDashboard.tsx",
+          "operation": "create",
+          "description": "Create freelancer dashboard page combining FreelancerDashboardStats, FreelancerBidList, RecommendedProjects, and RecentMessages components. Use responsive grid layout. Include quick links to browse all projects. Use the authorization component to restrict access to Freelancer role only."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for FreelancerDashboard at /dashboard/freelancer. Set as default landing page for users with Freelancer role after login. Ensure route is protected and role-specific."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Design modern, professional visual theme with clean layout and professional color scheme (avoiding blue/purple)",
+      "acceptanceCriteria": [
+        "Visual theme is consistent across all pages",
+        "Color scheme is professional and distinct from typical blue/purple platforms",
+        "Typography is clear and readable",
+        "Navigation is intuitive for both user roles",
+        "Layout is responsive and works on different screen sizes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global styles and CSS custom properties for color palette using warm, professional colors (emerald green, amber, slate grays). Avoid blue and purple tones. Set base typography styles with clear hierarchy. Include responsive breakpoint utilities."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with custom color palette (emerald green as primary, amber as accent, slate for neutrals). Define custom spacing, typography scale, and shadow utilities. Configure responsive breakpoints for mobile-first design."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with header navigation (logo, main nav links, user menu with LoginButton), content area, and footer. Include role-based navigation items (e.g., 'Post Project' for clients, 'Browse Projects' for freelancers). Wire hero banner image from frontend/public/assets/generated/hero-banner.dim_1920x600.png into homepage or landing section. Use responsive design with mobile menu."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create navigation component with role-aware menu items. Include icons from generated assets (frontend/public/assets/generated/project-icon.dim_64x64.png, frontend/public/assets/generated/bid-icon.dim_64x64.png, frontend/public/assets/generated/message-icon.dim_64x64.png, frontend/public/assets/generated/payment-icon.dim_64x64.png). Highlight active route. Support mobile responsive menu."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent header, navigation, and footer across all pages. Apply global theme styling."
+        }
+      ]
+    }
+  ]
+}

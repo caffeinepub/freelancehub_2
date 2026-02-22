@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, route definitions for all pages, role-based navigation, and RoleSelectionModal integration with ThemeProvider wrapper.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including user roles, profiles, projects, bids, messages, and reviews with proper cache invalidation.",
+  "frontend/src/components/Layout.tsx": "Main layout component with responsive header navigation, role-based menu items, authentication controls, mobile menu, and footer with attribution.",
+  "frontend/src/components/RoleSelectionModal.tsx": "Modal dialog for first-time users to select their role (Client or Freelancer) with visual role cards, now correctly using UserRole enum from backend.",
+  "frontend/src/pages/LandingPage.tsx": "Landing page with hero section, feature cards highlighting platform benefits, and call-to-action sections for user onboarding.",
+  "frontend/src/pages/ClientDashboard.tsx": "Client dashboard displaying project statistics, quick actions for posting projects, and list of client's posted projects with bid counts, using proper TanStack Router Link typing.",
+  "frontend/src/pages/FreelancerDashboard.tsx": "Freelancer dashboard showing statistics, profile setup reminder, and recommended projects based on freelancer skills, using proper TanStack Router Link typing.",
+  "frontend/src/pages/ProjectListingPage.tsx": "Project browsing page with search and skill filtering, displaying all available projects in a responsive grid layout, using proper TanStack Router Link typing.",
+  "frontend/src/pages/ProjectDetailPage.tsx": "Detailed project view with full information, bid submission form for freelancers, and bid list for project owners.",
+  "frontend/src/pages/CreateProjectPage.tsx": "Project creation form for clients with fields for title, description, budget range, skills, and deadline with validation.",
+  "frontend/src/pages/MessagesPage.tsx": "Messages page placeholder showing empty state for future messaging functionality between users.",
+  "frontend/src/pages/ProfilePage.tsx": "Freelancer profile page supporting both view and edit modes with skills, portfolio, hourly rate, and past projects management.",
+  "frontend/src/index.css": "Global styles with OKLCH color system using emerald green primary, warm amber accents, and neutral slate tones for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom emerald/amber color palette, Inter font family, custom shadows, and extended design tokens."
+}

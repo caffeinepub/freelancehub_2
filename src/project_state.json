@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Freelancer marketplace website similar to Freelancer.in where clients can post projects, freelancers can bid on them, and users can communicate and transact",
+  "architectural_notes": [
+    "Multi-user platform with client and freelancer roles",
+    "Real-time bidding functionality required",
+    "Messaging/communication system between users",
+    "Payment processing integration needed"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Professional hero banner image showing freelancers collaborating on digital projects (hero-banner.dim_1920x600.png)\n- Icon for project posting feature showing document with plus symbol (project-icon.dim_64x64.png)\n- Icon for bidding feature showing gavel or auction hammer (bid-icon.dim_64x64.png)\n- Icon for messaging feature showing speech bubbles (message-icon.dim_64x64.png)\n- Icon for payment feature showing coins or wallet (payment-icon.dim_64x64.png)\n- Placeholder avatar for user profiles (default-avatar.dim_200x200.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-user-authentication-system-with-two-user-roles-client-and-freelancer-users-should-be-able-to-register-and-authenticate-using-internet-identity-and-select-their-role-during-registration",
+      "title": "Create a user authentication system with two user roles: Client and Freelancer. Users should be able to register and authenticate using Internet Identity, and select their role during registration.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-project-posting-system-where-clients-can-create-new-project-listings-with-title-description-budget-range-required-skills-and-deadline",
+      "title": "Implement a project posting system where clients can create new project listings with title, description, budget range, required skills, and deadline.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-project-listing-page-that-displays-all-available-projects-with-filtering-options-by-skill-category-budget-range-and-project-status",
+      "title": "Create a project listing page that displays all available projects with filtering options by skill category, budget range, and project status.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-bidding-system-where-freelancers-can-submit-bids-on-projects-including-proposed-amount-delivery-timeline-and-cover-letter",
+      "title": "Implement a bidding system where freelancers can submit bids on projects, including proposed amount, delivery timeline, and cover letter.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-bid-management-interface-for-clients-to-view-compare-and-accept-bids-from-freelancers-with-the-ability-to-award-a-project-to-a-selected-freelancer",
+      "title": "Create a bid management interface for clients to view, compare, and accept bids from freelancers, with the ability to award a project to a selected freelancer.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-messaging-system-that-allows-clients-and-freelancers-to-communicate-about-projects-with-conversation-threads-linked-to-specific-projects",
+      "title": "Implement a messaging system that allows clients and freelancers to communicate about projects, with conversation threads linked to specific projects.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-user-profile-system-where-freelancers-can-showcase-their-skills-portfolio-hourly-rate-and-past-project-history-and-clients-can-view-freelancer-profiles",
+      "title": "Create a user profile system where freelancers can showcase their skills, portfolio, hourly rate, and past project history, and clients can view freelancer profiles.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-payment-escrow-system-using-icp-tokens-where-clients-deposit-funds-when-accepting-a-bid-funds-are-held-in-escrow-during-project-execution-and-released-to-freelancers-upon-project-completion",
+      "title": "Implement a payment escrow system using ICP tokens where clients deposit funds when accepting a bid, funds are held in escrow during project execution, and released to freelancers upon project completion.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-project-workflow-system-that-tracks-project-status-through-stages-open-in-progress-under-review-completed-and-cancelled-with-appropriate-state-transitions-and-permissions",
+      "title": "Create a project workflow system that tracks project status through stages: Open, In Progress, Under Review, Completed, and Cancelled, with appropriate state transitions and permissions.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-rating-and-review-system-where-clients-can-rate-freelancers-and-freelancers-can-rate-clients-after-project-completion-with-ratings-displayed-on-user-profiles",
+      "title": "Implement a rating and review system where clients can rate freelancers and freelancers can rate clients after project completion, with ratings displayed on user profiles.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dashboard-for-clients-showing-their-posted-projects-active-projects-messages-and-spending-statistics",
+      "title": "Create a dashboard for clients showing their posted projects, active projects, messages, and spending statistics.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dashboard-for-freelancers-showing-available-projects-their-active-bids-ongoing-projects-and-earnings-statistics",
+      "title": "Create a dashboard for freelancers showing available projects, their active bids, ongoing projects, and earnings statistics.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-modern-professional-visual-theme-for-the-freelancer-marketplace-with-a-clean-layout-professional-color-scheme-avoiding-blue-and-purple-clear-typography-and-intuitive-navigation-that-works-for-both-clients-and-freelancers",
+      "title": "Design a modern, professional visual theme for the freelancer marketplace with a clean layout, professional color scheme (avoiding blue and purple), clear typography, and intuitive navigation that works for both clients and freelancers.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Project posting system for clients",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Bidding system for freelancers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "User communication system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Transaction/payment system",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "FreelanceHub",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

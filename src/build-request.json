@@ -1,0 +1,249 @@
+{
+  "kind": "build_request",
+  "title": "Build freelancer marketplace platform with project posting, bidding, messaging, and payments",
+  "projectName": "FreelanceHub",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a user authentication system with two user roles: Client and Freelancer. Users should be able to register and authenticate using Internet Identity, and select their role during registration.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "Users can select role (Client or Freelancer) during registration",
+        "User role is stored and persisted in backend",
+        "Authenticated users can view their role-specific dashboard"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a project posting system where clients can create new project listings with title, description, budget range, required skills, and deadline.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clients can create new projects with all required fields",
+        "Projects are stored in backend with unique IDs",
+        "Projects display with all details on the platform",
+        "Only authenticated clients can post projects"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a project listing page that displays all available projects with filtering options by skill category, budget range, and project status.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All active projects are displayed in a list view",
+        "Users can filter projects by skills, budget, and status",
+        "Each project card shows key information (title, budget, deadline, number of bids)",
+        "Clicking a project opens detailed view"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a bidding system where freelancers can submit bids on projects, including proposed amount, delivery timeline, and cover letter.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Freelancers can submit bids on any open project",
+        "Bids include amount, timeline, and cover letter",
+        "Bids are stored and associated with the project",
+        "Clients can view all bids on their projects",
+        "Freelancers cannot bid on their own projects"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a bid management interface for clients to view, compare, and accept bids from freelancers, with the ability to award a project to a selected freelancer.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clients can view all bids on their projects sorted by various criteria",
+        "Each bid displays freelancer profile, proposed amount, and timeline",
+        "Clients can accept a bid and award the project",
+        "Project status updates to 'In Progress' when awarded",
+        "Other bids are automatically rejected when one is accepted"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a messaging system that allows clients and freelancers to communicate about projects, with conversation threads linked to specific projects.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can send messages to each other within project context",
+        "Messages are organized in conversation threads",
+        "Users can view all their conversations",
+        "Messages are timestamped and display sender information",
+        "Unread message indicators are shown"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create a user profile system where freelancers can showcase their skills, portfolio, hourly rate, and past project history, and clients can view freelancer profiles.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Freelancers can create and edit their profiles with skills, bio, and rate",
+        "Profiles display portfolio items and project history",
+        "Clients can view freelancer profiles when reviewing bids",
+        "Profile information is stored and retrievable"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement a payment escrow system using ICP tokens where clients deposit funds when accepting a bid, funds are held in escrow during project execution, and released to freelancers upon project completion.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clients can deposit ICP tokens into escrow when awarding a project",
+        "Funds are held securely in the canister during project execution",
+        "Clients can release funds to freelancers upon project completion",
+        "Transaction history is recorded and viewable",
+        "Escrow balance is tracked for each project"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create a project workflow system that tracks project status through stages: Open, In Progress, Under Review, Completed, and Cancelled, with appropriate state transitions and permissions.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Projects move through defined status stages",
+        "Only authorized users can change project status",
+        "Freelancers can submit work for review (In Progress → Under Review)",
+        "Clients can approve completion (Under Review → Completed)",
+        "Status history is maintained for each project"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement a rating and review system where clients can rate freelancers and freelancers can rate clients after project completion, with ratings displayed on user profiles.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can submit ratings (1-5 stars) and written reviews after project completion",
+        "Both clients and freelancers can rate each other",
+        "Ratings are displayed on user profiles with average scores",
+        "Reviews include project context and timestamp",
+        "Users cannot rate the same project multiple times"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create a dashboard for clients showing their posted projects, active projects, messages, and spending statistics.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays overview of all client projects",
+        "Shows pending bids count for each project",
+        "Displays active projects with status",
+        "Shows recent messages and notifications",
+        "Includes spending summary and statistics"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create a dashboard for freelancers showing available projects, their active bids, ongoing projects, and earnings statistics.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays available projects matching freelancer skills",
+        "Shows all submitted bids with status",
+        "Displays active projects with deadlines",
+        "Shows recent messages and notifications",
+        "Includes earnings summary and statistics"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Design a modern, professional visual theme for the freelancer marketplace with a clean layout, professional color scheme (avoiding blue and purple), clear typography, and intuitive navigation that works for both clients and freelancers.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual theme is consistent across all pages",
+        "Color scheme is professional and distinct from typical blue/purple platforms",
+        "Typography is clear and readable",
+        "Navigation is intuitive for both user roles",
+        "Layout is responsive and works on different screen sizes"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity for authentication only",
+    "Payment system must use ICP tokens through the Internet Computer ledger",
+    "All backend logic must be in a single Motoko actor",
+    "Frontend must use React with TypeScript, Tailwind CSS, and React Query"
+  ],
+  "nonGoals": [
+    "Integration with external payment gateways like Stripe or PayPal",
+    "Real-time chat features using WebSockets",
+    "Video calling or screen sharing functionality",
+    "Integration with third-party authentication providers",
+    "Mobile native applications"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Professional hero banner image showing freelancers collaborating on digital projects (hero-banner.dim_1920x600.png)",
+      "Icon for project posting feature showing document with plus symbol (project-icon.dim_64x64.png)",
+      "Icon for bidding feature showing gavel or auction hammer (bid-icon.dim_64x64.png)",
+      "Icon for messaging feature showing speech bubbles (message-icon.dim_64x64.png)",
+      "Icon for payment feature showing coins or wallet (payment-icon.dim_64x64.png)",
+      "Placeholder avatar for user profiles (default-avatar.dim_200x200.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-user-authentication-system-with-two-user-roles-client-and-freelancer-users-should-be-able-to-register-and-authenticate-using-internet-identity-and-select-their-role-during-registration",
+      "featureTitle": "Create a user authentication system with two user roles: Client and Freelancer. Users should be able to register and authenticate using Internet Identity, and select their role during registration.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RoleSelectionModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-project-posting-system-where-clients-can-create-new-project-listings-with-title-description-budget-range-required-skills-and-deadline",
+      "featureTitle": "Implement a project posting system where clients can create new project listings with title, description, budget range, required skills, and deadline.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CreateProjectPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-project-listing-page-that-displays-all-available-projects-with-filtering-options-by-skill-category-budget-range-and-project-status",
+      "featureTitle": "Create a project listing page that displays all available projects with filtering options by skill category, budget range, and project status.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ProjectListingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-bidding-system-where-freelancers-can-submit-bids-on-projects-including-proposed-amount-delivery-timeline-and-cover-letter",
+      "featureTitle": "Implement a bidding system where freelancers can submit bids on projects, including proposed amount, delivery timeline, and cover letter.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ProjectDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-bid-management-interface-for-clients-to-view-compare-and-accept-bids-from-freelancers-with-the-ability-to-award-a-project-to-a-selected-freelancer",
+      "featureTitle": "Create a bid management interface for clients to view, compare, and accept bids from freelancers, with the ability to award a project to a selected freelancer.",
+      "files": [
+        "frontend/src/pages/ProjectDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-messaging-system-that-allows-clients-and-freelancers-to-communicate-about-projects-with-conversation-threads-linked-to-specific-projects",
+      "featureTitle": "Implement a messaging system that allows clients and freelancers to communicate about projects, with conversation threads linked to specific projects.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/MessagesPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-user-profile-system-where-freelancers-can-showcase-their-skills-portfolio-hourly-rate-and-past-project-history-and-clients-can-view-freelancer-profiles",
+      "featureTitle": "Create a user profile system where freelancers can showcase their skills, portfolio, hourly rate, and past project history, and clients can view freelancer profiles.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ProfilePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-payment-escrow-system-using-icp-tokens-where-clients-deposit-funds-when-accepting-a-bid-funds-are-held-in-escrow-during-project-execution-and-released-to-freelancers-upon-project-completion",
+      "featureTitle": "Implement a payment escrow system using ICP tokens where clients deposit funds when accepting a bid, funds are held in escrow during project execution, and released to freelancers upon project completion.",
+      "files": [
+        "frontend/src/pages/ProjectDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-project-workflow-system-that-tracks-project-status-through-stages-open-in-progress-under-review-completed-and-cancelled-with-appropriate-state-transitions-and-permissions",
+      "featureTitle": "Create a project workflow system that tracks project status through stages: Open, In Progress, Under Review, Completed, and Cancelled, with appropriate state transitions and permissions.",
+      "files": [
+        "frontend/src/pages/ProjectDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-rating-and-review-system-where-clients-can-rate-freelancers-and-freelancers-can-rate-clients-after-project-completion-with-ratings-displayed-on-user-profiles",
+      "featureTitle": "Implement a rating and review system where clients can rate freelancers and freelancers can rate clients after project completion, with ratings displayed on user profiles.",
+      "files": [
+        "frontend/src/pages/ProjectDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-dashboard-for-clients-showing-their-posted-projects-active-projects-messages-and-spending-statistics",
+      "featureTitle": "Create a dashboard for clients showing their posted projects, active projects, messages, and spending statistics.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ClientDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-dashboard-for-freelancers-showing-available-projects-their-active-bids-ongoing-projects-and-earnings-statistics",
+      "featureTitle": "Create a dashboard for freelancers showing available projects, their active bids, ongoing projects, and earnings statistics.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/FreelancerDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-modern-professional-visual-theme-for-the-freelancer-marketplace-with-a-clean-layout-professional-color-scheme-avoiding-blue-and-purple-clear-typography-and-intuitive-navigation-that-works-for-both-clients-and-freelancers",
+      "featureTitle": "Design a modern, professional visual theme for the freelancer marketplace with a clean layout, professional color scheme (avoiding blue and purple), clear typography, and intuitive navigation that works for both clients and freelancers.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
